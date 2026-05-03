@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Quantixone brand: deep navy */
+    --primary: 210 57% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 204 64% 44%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 28 80% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 210 57% 24%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 204 70% 55%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 28 80% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 204 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-family, 'Inter'), system-ui, sans-serif;
+  }
+}
+
+/* ─── Dark mode bridge for hard-coded utility classes ─── */
+@layer utilities {
+  .dark .bg-white { @apply bg-card; }
+  .dark .bg-gray-50 { @apply bg-background; }
+  .dark .bg-gray-100 { @apply bg-secondary; }
+  .dark .bg-gray-200 { background-color: hsl(var(--secondary)); }
+  .dark .bg-blue-50 { background-color: hsl(217 33% 18%); }
+  .dark .text-gray-800 { @apply text-foreground; }
+  .dark .text-gray-700 { @apply text-foreground; }
+  .dark .text-gray-600 { color: hsl(var(--muted-foreground)); }
+  .dark .text-gray-500 { color: hsl(var(--muted-foreground)); }
+  .dark .text-gray-400 { color: hsl(var(--muted-foreground)); }
+  .dark .border-gray-100,
+  .dark .border-gray-200,
+  .dark .border-gray-300 { @apply border-border; }
+  .dark .hover\:bg-gray-50:hover { background-color: hsl(var(--secondary)); }
+  .dark .hover\:bg-gray-100:hover { background-color: hsl(var(--secondary)); }
+  .dark .react-flow { background: hsl(var(--background)); }
+  .dark .react-flow__controls button { background: hsl(var(--card)); color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
+  .dark .react-flow__minimap { background: hsl(var(--card)) !important; }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot { animation: typing-bounce 1.2s infinite ease-in-out; }
